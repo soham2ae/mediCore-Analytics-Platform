@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCore Analytics — Doctors</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/layout.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">Medi<em>Core</em></div>
+      <div class="tagline">Analytics Platform</div>
+    </div>
+    <nav class="nav-section">
+      <span class="nav-label">Navigation</span>
+      <a class="nav-item" href="/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-item active" href="/doctors">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        Doctors
+      </a>
+      <a class="nav-item" href="/insights">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Insights
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="footer-name">DBMS Case Study</span>
+      Healthcare Analytics v1.0
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <div class="topbar">
+      <div class="topbar-title">Doctor Performance</div>
+      <div class="topbar-right">
+        <div class="badge-live">Live Data</div>
+        <button class="btn-refresh" id="btn-refresh">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.5 15A9 9 0 1021 12"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <div class="section-header">
+        <h2>Doctor Performance</h2>
+        <p>Rankings, treatment counts, and revenue attribution per physician</p>
+      </div>
+
+      <!-- Top Doctors Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Top Performing Doctors</h3>
+          <span class="table-meta" id="top-doctors-count">Loading…</span>
+        </div>
+        <div id="top-doctors-body">
+          <div class="loading-state" style="height:120px">
+            <div class="spinner"></div> Fetching doctors…
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor Revenue Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Doctor-wise Revenue Generated</h3>
+          <span class="table-meta">Sorted by revenue descending</span>
+        </div>
+        <div id="doctor-revenue-body">
+          <div class="loading-state" style="height:120px">
+            <div class="spinner"></div> Fetching revenue data…
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script type="module">
+  import { fetchTopDoctors, fetchDoctorRevenue } from '/static/js/api.js';
+  import { renderTopDoctors, renderDoctorRevenue } from '/static/js/tables.js';
+
+  async function loadAll() {
+    const [topData, revData] = await Promise.all([
+      fetchTopDoctors(),
+      fetchDoctorRevenue(),
+    ]);
+    renderTopDoctors(Array.isArray(topData) ? topData : []);
+    renderDoctorRevenue(Array.isArray(revData) ? revData : []);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAll();
+    document.getElementById('btn-refresh')?.addEventListener('click', loadAll);
+  });
+</script>
+</body>
+</html>

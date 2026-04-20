@@ -1,0 +1,330 @@
+/* ═══════════════════════════════════════════════════
+   components.css — Cards, Badges, Tables, States
+═══════════════════════════════════════════════════ */
+
+/* ── Live Badge ── */
+.badge-live {
+  background: rgba(79, 255, 176, 0.12);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(79, 255, 176, 0.2);
+}
+
+/* ── Refresh Button ── */
+.btn-refresh {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-refresh:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* ── Insight Strip ── */
+.insight-strip {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.insight-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.insight-chip:hover {
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot.green { background: var(--accent); }
+.dot.blue  { background: var(--accent2); }
+.dot.pink  { background: var(--accent3); }
+
+/* ── KPI Grid ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(79, 255, 176, 0.4);
+  animation: pulseGlow 2s ease infinite;
+}
+
+/* Accent top stripe */
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.kpi-card.blue::before  { background: linear-gradient(90deg, var(--accent2), transparent); }
+.kpi-card.pink::before  { background: linear-gradient(90deg, var(--accent3), transparent); }
+.kpi-card.purple::before{ background: linear-gradient(90deg, var(--accent4), transparent); }
+
+.kpi-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+.kpi-value.green  { color: var(--accent); }
+.kpi-value.blue   { color: var(--accent2); }
+.kpi-value.pink   { color: var(--accent3); }
+.kpi-value.purple { color: var(--accent4); }
+.kpi-value.sm     { font-size: 18px; padding-top: 4px; }
+
+.kpi-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.kpi-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 52px;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Chart Card ── */
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+
+.chart-card:hover {
+  border-color: rgba(79, 255, 176, 0.2);
+}
+
+.chart-title {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.chart-subtitle {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 240px;
+}
+.chart-wrap.tall   { height: 300px; }
+.chart-wrap.short  { height: 190px; }
+.chart-wrap.xshort { height: 150px; }
+
+/* ── Table Card ── */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.table-header {
+  padding: 18px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table-header h3 {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.table-header .table-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 10px 24px;
+  background: var(--surface2);
+  font-weight: 600;
+}
+
+.data-table td {
+  padding: 13px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.data-table tr:hover td {
+  background: var(--surface2);
+}
+
+/* ── Rank Badges ── */
+.rank-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface2);
+  color: var(--muted);
+}
+.rank-badge.gold   { background: rgba(255, 200, 50, 0.15); color: #ffc832; }
+.rank-badge.silver { background: rgba(180, 180, 200, 0.15); color: #b4b4c8; }
+.rank-badge.bronze { background: rgba(200, 120, 50, 0.15); color: #c87832; }
+
+/* ── Progress Bar ── */
+.progress-bar {
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+/* ── Tag Chips ── */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tag.green  { background: rgba(79, 255, 176, 0.10); color: var(--accent); }
+.tag.blue   { background: rgba(56, 196, 255, 0.10); color: var(--accent2); }
+.tag.pink   { background: rgba(255, 107, 157, 0.10); color: var(--accent3); }
+.tag.purple { background: rgba(167, 139, 250, 0.10); color: var(--accent4); }
+
+/* ── Loading State ── */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Error State ── */
+.error-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--accent3);
+  font-size: 12.5px;
+  text-align: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* ── Responsive tweaks ── */
+@media (max-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 16px;
+  }
+}

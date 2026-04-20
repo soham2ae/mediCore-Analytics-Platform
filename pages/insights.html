@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCore Analytics — Insights</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/layout.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">Medi<em>Core</em></div>
+      <div class="tagline">Analytics Platform</div>
+    </div>
+    <nav class="nav-section">
+      <span class="nav-label">Navigation</span>
+      <a class="nav-item" href="/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-item" href="/doctors">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        Doctors
+      </a>
+      <a class="nav-item active" href="/insights">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Insights
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="footer-name">DBMS Case Study</span>
+      Healthcare Analytics v1.0
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <div class="topbar">
+      <div class="topbar-title">Advanced Insights</div>
+      <div class="topbar-right">
+        <div class="badge-live">Live Data</div>
+        <button class="btn-refresh" id="btn-refresh">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.5 15A9 9 0 1021 12"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <div class="section-header">
+        <h2>Advanced Insights</h2>
+        <p>Deeper analytics across diseases, specializations, and physician efficiency</p>
+      </div>
+
+      <!-- Row 1: Disease Full + Doctor Efficiency -->
+      <div class="chart-grid wide">
+        <div class="chart-card">
+          <div class="chart-title">Disease Case Distribution</div>
+          <div class="chart-subtitle">Full breakdown of all recorded medical conditions</div>
+          <div class="chart-wrap tall" id="wrap-diseases-full">
+            <div class="loading-state"><div class="spinner"></div></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Doctor Efficiency</div>
+          <div class="chart-subtitle">Total treatments handled per physician</div>
+          <div class="chart-wrap tall" id="wrap-efficiency">
+            <div class="loading-state"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Specialization Revenue -->
+      <div class="chart-grid single">
+        <div class="chart-card">
+          <div class="chart-title">Specialization Revenue Breakdown</div>
+          <div class="chart-subtitle">Revenue grouped by medical specialization or condition</div>
+          <div class="chart-wrap" id="wrap-spec-revenue">
+            <div class="loading-state"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script type="module">
+  import { fetchDiseases, fetchEfficiency, fetchSpecRevenue } from '/static/js/api.js';
+  import {
+    renderDiseasesBar,
+    renderEfficiencyChart,
+    renderSpecRevenueChart,
+  } from '/static/js/charts.js';
+
+  async function loadAll() {
+    const [disData, effData, specData] = await Promise.all([
+      fetchDiseases(),
+      fetchEfficiency(),
+      fetchSpecRevenue(),
+    ]);
+    renderDiseasesBar(disData);
+    renderEfficiencyChart(effData);
+    renderSpecRevenueChart(specData);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAll();
+    document.getElementById('btn-refresh')?.addEventListener('click', loadAll);
+  });
+</script>
+</body>
+</html>

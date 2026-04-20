@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCore Analytics — Dashboard</title>
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/layout.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">Medi<em>Core</em></div>
+      <div class="tagline">Analytics Platform</div>
+    </div>
+    <nav class="nav-section">
+      <span class="nav-label">Navigation</span>
+      <a class="nav-item active" href="/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-item" href="/doctors">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        Doctors
+      </a>
+      <a class="nav-item" href="/insights">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Insights
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="footer-name">DBMS Case Study</span>
+      Healthcare Analytics v1.0
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title">Overview Dashboard</div>
+      <div class="topbar-right">
+        <div class="badge-live">Live Data</div>
+        <button class="btn-refresh" id="btn-refresh">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.5 15A9 9 0 1021 12"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <div class="section-header">
+        <h2>Overview Dashboard</h2>
+        <p>Real-time metrics across all hospitals and departments</p>
+      </div>
+
+      <!-- Insight Chips -->
+      <div class="insight-strip">
+        <div class="insight-chip">
+          <div class="dot green"></div>
+          <span id="chip-admissions">Loading…</span>
+        </div>
+        <div class="insight-chip">
+          <div class="dot blue"></div>
+          <span id="chip-avg-stay">Avg stay: —</span>
+        </div>
+        <div class="insight-chip">
+          <div class="dot pink"></div>
+          <span id="chip-top-disease">Top disease: —</span>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-value green" id="kpi-revenue">—</div>
+          <div class="kpi-sub">Across all billing records</div>
+          <div class="kpi-icon">💰</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">Top Doctor</div>
+          <div class="kpi-value blue sm" id="kpi-top-doctor">—</div>
+          <div class="kpi-sub">By revenue generated</div>
+          <div class="kpi-icon">🩺</div>
+        </div>
+        <div class="kpi-card pink">
+          <div class="kpi-label">Avg Revenue / Admission</div>
+          <div class="kpi-value pink" id="kpi-avg-rev">—</div>
+          <div class="kpi-sub">Per billing entry</div>
+          <div class="kpi-icon">📊</div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-label">Avg Stay Duration</div>
+          <div class="kpi-value purple" id="kpi-avg-stay">—</div>
+          <div class="kpi-sub">Days per admission</div>
+          <div class="kpi-icon">🏥</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1: Monthly + Admission Types -->
+      <div class="chart-grid wide">
+        <div class="chart-card">
+          <div class="chart-title">Monthly Admissions</div>
+          <div class="chart-subtitle">Patient intake volume by month</div>
+          <div class="chart-wrap tall" id="wrap-monthly">
+            <div class="loading-state"><div class="spinner"></div> Loading chart…</div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Admission Types</div>
+          <div class="chart-subtitle">Emergency vs Elective vs Urgent</div>
+          <div class="chart-wrap tall" id="wrap-admission-type">
+            <div class="loading-state"><div class="spinner"></div> Loading chart…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2: Diseases + Hospitals -->
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-title">Most Common Diseases</div>
+          <div class="chart-subtitle">Top conditions by case count</div>
+          <div class="chart-wrap" id="wrap-diseases">
+            <div class="loading-state"><div class="spinner"></div> Loading chart…</div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Hospital-wise Patient Load</div>
+          <div class="chart-subtitle">Total admissions per hospital</div>
+          <div class="chart-wrap" id="wrap-hospitals">
+            <div class="loading-state"><div class="spinner"></div> Loading chart…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 3: Medications -->
+      <div class="chart-grid single">
+        <div class="chart-card">
+          <div class="chart-title">Most Used Medications</div>
+          <div class="chart-subtitle">Prescription frequency ranking</div>
+          <div class="chart-wrap short" id="wrap-medications">
+            <div class="loading-state"><div class="spinner"></div> Loading chart…</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </main>
+</div>
+
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
